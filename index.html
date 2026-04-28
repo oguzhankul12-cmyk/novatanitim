@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NOVA-8 - Yapay Zeka Platformu Tanıtımı</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #f5f5f5; color: #222; }
+
+nav {
+  background: #1a1a2e;
+  padding: 14px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 99;
+}
+nav .logo { color: #fff; font-size: 1.3rem; font-weight: bold; }
+nav a { color: #aaa; text-decoration: none; margin-left: 18px; font-size: .88rem; }
+nav a:hover { color: #fff; }
+.nav-btn { background: #4f8ef7; color: #fff !important; padding: 7px 16px; border-radius: 7px; }
+
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  text-align: center;
+  padding: 90px 20px 70px;
+}
+.hero .tarih { display: inline-block; background: rgba(79,142,247,.2); border: 1px solid rgba(79,142,247,.4); color: #4f8ef7; padding: 6px 18px; border-radius: 20px; font-size: .82rem; font-weight: bold; margin-bottom: 24px; letter-spacing: .5px; }
+.hero h1 { font-size: 3rem; margin-bottom: 16px; line-height: 1.1; }
+.hero h1 span { color: #4f8ef7; }
+.hero p { color: #aaa; font-size: 1.05rem; max-width: 560px; margin: 0 auto 32px; line-height: 1.75; }
+.hero-btn { display: inline-block; background: #4f8ef7; color: #fff; padding: 14px 38px; border-radius: 9px; text-decoration: none; font-weight: bold; font-size: 1rem; margin-right: 10px; }
+.hero-btn2 { display: inline-block; border: 1px solid #4f8ef7; color: #4f8ef7; padding: 13px 28px; border-radius: 9px; text-decoration: none; font-size: 1rem; }
+.hero-stats { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; margin-top: 56px; }
+.hero-stats div .num { font-size: 2rem; font-weight: bold; color: #4f8ef7; }
+.hero-stats div .lbl { color: #777; font-size: .83rem; margin-top: 3px; }
+
+/* GENEL */
+.bolum { padding: 64px 20px; }
+.bolum.gri { background: #f0f0f0; }
+.bolum.beyaz { background: #fff; }
+.bolum.koyu { background: #1a1a2e; }
+.ic { max-width: 900px; margin: 0 auto; }
+.baslik { font-size: 1.75rem; font-weight: bold; text-align: center; margin-bottom: 10px; }
+.baslik.beyaz-yaz { color: #fff; }
+.alt { color: #666; text-align: center; font-size: .95rem; margin-bottom: 38px; line-height: 1.6; }
+.alt.beyaz-yaz { color: #aaa; }
+
+/* MODLAR */
+.mod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 18px; }
+.mod-kart {
+  border: 2px solid #e0e0e0; border-radius: 14px;
+  padding: 26px 18px; text-align: center; background: #fafafa;
+  transition: all .25s; position: relative;
+}
+.mod-kart:hover { border-color: #4f8ef7; transform: translateY(-4px); box-shadow: 0 8px 24px rgba(79,142,247,.15); }
+.mod-kart .icon { font-size: 2.2rem; margin-bottom: 12px; }
+.mod-kart h3 { font-size: 1.05rem; font-weight: bold; margin-bottom: 4px; }
+.mod-kart .aciklama { font-size: .83rem; color: #666; line-height: 1.5; margin: 8px 0 12px; }
+.mod-kart .fiyat { font-size: 1rem; font-weight: bold; color: #4f8ef7; margin-bottom: 8px; }
+.mod-kart .ozellik { font-size: .75rem; color: #888; display: flex; flex-direction: column; gap: 3px; text-align: left; border-top: 1px solid #eee; padding-top: 10px; margin-top: 6px; }
+.mod-kart .ozellik span::before { content: '✓ '; color: #4f8ef7; font-weight: bold; }
+.rozet { position: absolute; top: -10px; right: 14px; background: #22c55e; color: #fff; font-size: .7rem; font-weight: bold; padding: 3px 10px; border-radius: 10px; }
+.rozet.kilitli { background: #6b7280; }
+
+/* NASIL */
+.adimlar { display: flex; flex-direction: column; gap: 20px; }
+.adim { background: #fff; border-radius: 13px; padding: 22px 26px; display: flex; gap: 20px; align-items: flex-start; border-left: 4px solid #4f8ef7; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.adim .num { width: 42px; height: 42px; background: #4f8ef7; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; flex-shrink: 0; }
+.adim h3 { font-size: 1rem; font-weight: bold; margin-bottom: 6px; }
+.adim p { color: #555; font-size: .9rem; line-height: 1.65; }
+.adim .ipucu { margin-top: 10px; background: #eff6ff; border-radius: 7px; padding: 7px 12px; font-size: .8rem; color: #4f8ef7; display: inline-block; }
+
+/* GÖRSELLER - Mock UI */
+.gorsel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.mock { background: #1a1a2e; border-radius: 14px; overflow: hidden; border: 1px solid #2a2a4e; }
+.mock-bar { background: #0f0f1a; padding: 9px 12px; display: flex; align-items: center; gap: 6px; }
+.mock-bar .dot { width: 9px; height: 9px; border-radius: 50%; }
+.mock-bar .mock-title { color: #555; font-size: .72rem; margin-left: 6px; }
+.mock-ic { padding: 14px; }
+.bbl-k { background: #4f8ef7; border-radius: 10px 10px 2px 10px; padding: 7px 11px; font-size: .77rem; color: #fff; text-align: right; margin-bottom: 7px; max-width: 82%; margin-left: auto; }
+.bbl-n { background: #ffffff12; border-radius: 10px 10px 10px 2px; padding: 7px 11px; font-size: .77rem; color: #bbb; margin-bottom: 7px; max-width: 90%; line-height: 1.5; }
+.mock-etiket { font-size: .7rem; color: #4f8ef7; background: rgba(79,142,247,.15); display: inline-block; padding: 3px 9px; border-radius: 6px; margin-top: 4px; }
+.mock-alti { background: #0f0f1a; padding: 7px 14px; font-size: .75rem; color: #444; }
+
+/* CİHAZ */
+.cihaz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.cihaz-k { background: #fff; border: 1px solid #e0e0e0; border-radius: 16px; padding: 28px 22px; text-align: center; }
+.cihaz-k .big { font-size: 3.2rem; display: block; margin-bottom: 14px; }
+.cihaz-k h3 { font-size: 1.1rem; font-weight: bold; margin-bottom: 10px; }
+.cihaz-k p { font-size: .88rem; color: #666; line-height: 1.65; }
+.cihaz-k .nasil { margin-top: 14px; background: #eff6ff; border-radius: 9px; padding: 10px 13px; font-size: .82rem; color: #1e40af; text-align: left; line-height: 1.6; }
+
+/* İNDİRİM */
+.indirim-kutu { background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid #4f8ef7; border-radius: 18px; padding: 36px 32px; text-align: center; color: #fff; }
+.indirim-kutu h3 { font-size: 1.5rem; font-weight: bold; margin-bottom: 10px; }
+.indirim-kutu p { color: #aaa; line-height: 1.7; margin-bottom: 20px; font-size: .95rem; }
+.indirim-kutu .fiyat-satirlari { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 24px; }
+.fiyat-satiri .eski { color: #666; text-decoration: line-through; font-size: .85rem; }
+.fiyat-satiri .yeni { color: #4f8ef7; font-size: 1.3rem; font-weight: bold; }
+.fiyat-satiri .mod { color: #888; font-size: .78rem; margin-bottom: 4px; }
+.indirim-not { background: rgba(79,142,247,.12); border: 1px solid rgba(79,142,247,.3); border-radius: 10px; padding: 14px 20px; font-size: .88rem; color: #aaa; max-width: 560px; margin: 0 auto; line-height: 1.7; }
+.indirim-not strong { color: #4f8ef7; }
+
+/* TARAYICI */
+.tarayici { background: #1a1a2e; border-radius: 16px; overflow: hidden; border: 1px solid #2a2a4e; }
+.t-bar { background: #0f0f1a; padding: 10px 16px; display: flex; align-items: center; gap: 8px; }
+.t-bar .dot { width: 10px; height: 10px; border-radius: 50%; }
+.t-url { flex: 1; background: #1a1a2e; border-radius: 6px; padding: 5px 12px; font-size: .78rem; color: #555; }
+.t-ic { padding: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:600px){ .t-ic { grid-template-columns: 1fr; } }
+.t-blok { background: #ffffff08; border-radius: 10px; padding: 13px; }
+.t-blok h5 { color: #4f8ef7; font-size: .78rem; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+.t-blok p { color: #888; font-size: .78rem; line-height: 1.6; }
+.t-site { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #ffffff10; }
+.t-site:last-child { border-bottom: none; }
+.t-site .si { width: 24px; height: 24px; background: #ffffff15; border-radius: 5px; flex-shrink: 0; }
+.t-site .st { font-size: .74rem; color: #aaa; }
+.t-site .su { font-size: .68rem; color: #4f8ef7; }
+
+/* FOOTER */
+footer { background: #1a1a2e; color: #666; text-align: center; padding: 32px 20px; }
+footer .fl { color: #fff; font-size: 1.1rem; font-weight: bold; margin-bottom: 8px; }
+footer a { color: #4f8ef7; text-decoration: none; }
+
+@media(max-width:600px){
+  .hero h1 { font-size: 2.1rem; }
+  nav a:not(.nav-btn) { display: none; }
+  .adim { flex-direction: column; gap: 12px; }
+  .t-ic { grid-template-columns: 1fr; }
+  .indirim-kutu { padding: 24px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">🧠 NOVA-8</div>
+  <div>
+    <a href="#modlar">Modlar</a>
+    <a href="#nasil">Kullanım</a>
+    <a href="#indirim">İndirim</a>
+    <a href="#cihaz">Cihazlar</a>
+    <a href="https://claude.ai/public/artifacts/8a127794-21ff-4319-b807-319c05254432" target="_blank" class="nav-btn">Platforma Git →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tarih">⚡ 23 Ocak 2026'dan beri yayında</div>
+  <h1>NOVA-8<br/><span>Türkçe Yapay Zeka</span><br/>Platformu</h1>
+  <p>Oğuzhan Kul tarafından sıfırdan geliştirilen NOVA-8; sohbet, araştırma, belge analizi ve görsel okuma gibi pek çok işi yapay zeka ile saniyeler içinde yapmanızı sağlıyor. Tamamen Türkçe, tamamen ücretsiz başlangıç.</p>
+  <div>
+    <a href="https://claude.ai/public/artifacts/8a127794-21ff-4319-b807-319c05254432" target="_blank" class="hero-btn">🚀 Hemen Dene</a>
+    <a href="#modlar" class="hero-btn2">Ne sunuyor? ↓</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="num">4</div><div class="lbl">Farklı Mod</div></div>
+    <div><div class="num">%100</div><div class="lbl">Türkçe Destek</div></div>
+    <div><div class="num">Ücretsiz</div><div class="lbl">Başlangıç Modu</div></div>
+    <div><div class="num">23 Oca</div><div class="lbl">Çıkış Tarihi</div></div>
+  </div>
+</div>
+
+<!-- MODLAR -->
+<div class="bolum beyaz" id="modlar">
+  <div class="ic">
+    <div class="baslik">📦 NOVA-8 Modları</div>
+    <p class="alt">NOVA-8'de 4 farklı mod var. Her biri farklı ihtiyaçlara göre tasarlanmış. Ücretsiz modla başlayıp daha sonra yükseltebilirsiniz.</p>
+    <div class="mod-grid">
+
+      <div class="mod-kart">
+        <span class="rozet">ÜCRETSİZ</span>
+        <div class="icon">💬</div>
+        <h3>NOVA-V1</h3>
+        <div class="aciklama">Temel yapay zeka sohbeti. Günlük sorular, kısa açıklamalar, hızlı cevaplar için ideal. Hiç kod gerekmez, anında açılır.</div>
+        <div class="fiyat">0 TL — Ücretsiz</div>
+        <div class="ozellik">
+          <span>Sınırsız metin sohbeti</span>
+          <span>Türkçe tam destek</span>
+          <span>Kod gerekmez</span>
+        </div>
+      </div>
+
+      <div class="mod-kart">
+        <span class="rozet kilitli">🔒 Kodlu</span>
+        <div class="icon">🎓</div>
+        <h3>NOVA-V2</h3>
+        <div class="aciklama">Eğitim modudur. Detaylı ve öğretici cevaplar verir. PDF veya Word belgesi yükleyip analiz ettirebilirsiniz.</div>
+        <div class="fiyat">199 TL / ay</div>
+        <div class="ozellik">
+          <span>Belge yükleme (PDF, Word)</span>
+          <span>Daha uzun ve detaylı yanıt</span>
+          <span>Öğrenciler için ideal</span>
+        </div>
+      </div>
+
+      <div class="mod-kart">
+        <span class="rozet kilitli">🔒 Kodlu</span>
+        <div class="icon">⭐</div>
+        <h3>NOVA-V3</h3>
+        <div class="aciklama">VIP mod. Belgeye ek olarak görsel de yükleyebilirsiniz. Fotoğraf, grafik veya ekran görüntüsünü analiz ettirir.</div>
+        <div class="fiyat">399 TL / ay</div>
+        <div class="ozellik">
+          <span>Görsel yükleme desteği</span>
+          <span>Belge yükleme desteği</span>
+          <span>Profesyonel yanıt kalitesi</span>
+        </div>
+      </div>
+
+      <div class="mod-kart">
+        <span class="rozet kilitli">🔒 Kodlu</span>
+        <div class="icon">🚀</div>
+        <h3>NOVA-V4</h3>
+        <div class="aciklama">En güçlü mod. Maksimum zeka seviyesinde, uzman derinliğinde cevaplar. Tüm özellikler dahil, hiçbir kısıt yok.</div>
+        <div class="fiyat">699 TL / ay</div>
+        <div class="ozellik">
+          <span>Tüm özellikler dahil</span>
+          <span>En uzun ve derin yanıtlar</span>
+          <span>Görsel + belge yükleme</span>
+        </div>
+      </div>
+
+    </div>
+    <div style="margin-top:20px;background:#fffbeb;border:1px solid #fbbf24;border-radius:10px;padding:13px 18px;font-size:.88rem;color:#555;">
+      🔒 <strong>V2, V3 ve V4 için erişim kodu gerekiyor.</strong> Bu kodu geliştirici Oğuzhan Kul'dan satın alabilirsiniz. Kod girince mod anında aktif oluyor.
+    </div>
+  </div>
+</div>
+
+<!-- PLATFORM GÖRSELLERİ -->
+<div class="bolum gri">
+  <div class="ic">
+    <div class="baslik">📸 Platform Böyle Görünüyor</div>
+    <p class="alt">Platformu hiç görmediniz mi? İşte gerçek arayüzün birebir taklidi. Sohbet ekranı, mod seçimi ve NOVA Tarayıcı.</p>
+    <div class="gorsel-grid">
+
+      <!-- Sohbet -->
+      <div class="mock">
+        <div class="mock-bar">
+          <div class="dot" style="background:#ef4444;"></div>
+          <div class="dot" style="background:#eab308;"></div>
+          <div class="dot" style="background:#22c55e;"></div>
+          <span class="mock-title">NOVA-V1 · Sohbet Ekranı</span>
+        </div>
+        <div class="mock-ic">
+          <div class="bbl-n">Merhaba! Ben NOVA-V1. Oğuzhan Kul tarafından geliştirilmiş yapay zeka asistanınım. Size nasıl yardımcı olabilirim? 😊</div>
+          <div class="bbl-k">Fotosentez nedir kısaca açıkla</div>
+          <div class="bbl-n">Fotosentez, bitkilerin güneş ışığını kullanarak karbondioksit ve suyu oksijen ve glikoza dönüştürdüğü biyokimyasal süreçtir. Yani bitkiler güneşten enerji alarak kendi besinini üretir!</div>
+          <div class="mock-etiket">💬 NOVA-V1 · Ücretsiz Mod</div>
+        </div>
+        <div class="mock-alti">Temel sohbet — ücretsiz, kod gerekmez</div>
+      </div>
+
+      <!-- Modlar -->
+      <div class="mock">
+        <div class="mock-bar">
+          <div class="dot" style="background:#ef4444;"></div>
+          <div class="dot" style="background:#eab308;"></div>
+          <div class="dot" style="background:#22c55e;"></div>
+          <span class="mock-title">Mod Seçim Ekranı</span>
+        </div>
+        <div class="mock-ic">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="background:#4f8ef720;border:1px solid #4f8ef750;border-radius:9px;padding:10px 13px;display:flex;align-items:center;gap:10px;">
+              <span>💬</span>
+              <div style="flex:1"><div style="color:#fff;font-size:.8rem;font-weight:bold;">NOVA-V1</div><div style="color:#666;font-size:.7rem;">Ücretsiz Mod</div></div>
+              <span style="color:#22c55e;font-size:.72rem;font-weight:bold;">ÜCRETSİZ</span>
+            </div>
+            <div style="background:#ffffff08;border:1px solid #ffffff15;border-radius:9px;padding:10px 13px;display:flex;align-items:center;gap:10px;">
+              <span>🎓</span>
+              <div style="flex:1"><div style="color:#fff;font-size:.8rem;font-weight:bold;">NOVA-V2</div><div style="color:#666;font-size:.7rem;">Eğitim Modu — 199 TL/ay</div></div>
+              <span style="color:#666;font-size:.72rem;">🔒 Kod</span>
+            </div>
+            <div style="background:#ffffff08;border:1px solid #ffffff15;border-radius:9px;padding:10px 13px;display:flex;align-items:center;gap:10px;">
+              <span>⭐</span>
+              <div style="flex:1"><div style="color:#fff;font-size:.8rem;font-weight:bold;">NOVA-V3</div><div style="color:#666;font-size:.7rem;">VIP Mod — 399 TL/ay</div></div>
+              <span style="color:#666;font-size:.72rem;">🔒 Kod</span>
+            </div>
+            <div style="background:#ffffff08;border:1px solid #ffffff15;border-radius:9px;padding:10px 13px;display:flex;align-items:center;gap:10px;">
+              <span>🚀</span>
+              <div style="flex:1"><div style="color:#fff;font-size:.8rem;font-weight:bold;">NOVA-V4</div><div style="color:#666;font-size:.7rem;">Max Zeka — 699 TL/ay</div></div>
+              <span style="color:#666;font-size:.72rem;">🔒 Kod</span>
+            </div>
+          </div>
+        </div>
+        <div class="mock-alti">Mod listesi — V1 hariç hepsi kod gerektiriyor</div>
+      </div>
+
+      <!-- NOVA Tarayıcı -->
+      <div class="mock">
+        <div class="mock-bar">
+          <div class="dot" style="background:#ef4444;"></div>
+          <div class="dot" style="background:#eab308;"></div>
+          <div class="dot" style="background:#22c55e;"></div>
+          <span class="mock-title">NOVA Tarayıcı</span>
+        </div>
+        <div class="mock-ic">
+          <div style="background:#ffffff10;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <span style="font-size:.9rem;">🔍</span>
+            <span style="color:#555;font-size:.78rem;">Mars'ta su var mı?</span>
+          </div>
+          <div style="background:#4f8ef715;border:1px solid #4f8ef730;border-radius:9px;padding:10px 12px;margin-bottom:10px;">
+            <div style="color:#4f8ef7;font-size:.73rem;font-weight:bold;margin-bottom:5px;">🧠 NOVA Yapay Zeka Özeti</div>
+            <div style="color:#999;font-size:.74rem;line-height:1.6;">NASA'nın araştırmalarına göre Mars'ta geçmişte sıvı su bulunduğu kesinleşmiştir. Günümüzde ise kutuplarda buz halinde su mevcuttur. 2020'de İtalyan bilim insanları yüzey altında tuzlu su...</div>
+          </div>
+          <div style="color:#777;font-size:.72rem;font-weight:bold;margin-bottom:6px;">🌐 İlgili Siteler</div>
+          <div class="t-site"><div class="si"></div><div><div class="st">NASA — Mars Exploration</div><div class="su">mars.nasa.gov</div></div></div>
+          <div class="t-site"><div class="si"></div><div><div class="st">Wikipedia — Mars'ta Su</div><div class="su">wikipedia.org</div></div></div>
+        </div>
+        <div class="mock-alti">NOVA Tarayıcı — yapay zeka destekli arama</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- NASIL KULLANILIR -->
+<div class="bolum beyaz" id="nasil">
+  <div class="ic">
+    <div class="baslik">🛠️ Nasıl Kullanılır?</div>
+    <p class="alt">Platformu hiç kullanmamış biri bile bu adımları takip ederek dakikalar içinde başlayabilir.</p>
+    <div class="adimlar">
+
+      <div class="adim">
+        <div class="num">1</div>
+        <div>
+          <h3>Bağlantıya Tıklayın</h3>
+          <p>Bu sayfanın üstündeki <strong>"Platforma Git"</strong> butonuna ya da <a href="https://claude.ai/public/artifacts/8a127794-21ff-4319-b807-319c05254432" target="_blank" style="color:#4f8ef7;">bu bağlantıya</a> tıklayın. Tarayıcınızda NOVA-8 açılacak. Giriş yapmak, kayıt olmak veya bir şey indirmek gerekmez.</p>
+          <span class="ipucu">💡 İlk açılışta ana sayfa gelir. Buradan modlara geçebilirsiniz.</span>
+        </div>
+      </div>
+
+      <div class="adim">
+        <div class="num">2</div>
+        <div>
+          <h3>Mod Seçin</h3>
+          <p>Sol taraftaki menüde ya da ana ekranda <strong>"Modlar"</strong> sekmesine girin. Karşınıza 4 mod çıkacak. <strong>NOVA-V1 tamamen ücretsiz</strong>, hemen tıklayıp kullanabilirsiniz. Diğer modlar için geliştirici tarafından verilen erişim kodu gerekiyor — kodu girdikten sonra mod anında aktif oluyor.</p>
+          <span class="ipucu">🎓 Öğrenciyseniz NOVA-V2 çok işinize yarar. Ders notlarını, PDF'leri analiz ettirebilirsiniz.</span>
+        </div>
+      </div>
+
+      <div class="adim">
+        <div class="num">3</div>
+        <div>
+          <h3>Sorunuzu Yazıp Gönderin</h3>
+          <p>Sohbet ekranının altında bir metin kutusu var. Sorunuzu oraya yazıp <strong>Enter</strong>'a basın ya da sağdaki gönder butonuna tıklayın. NOVA birkaç saniyede yanıt verecek. NOVA-V2 ve üstü modlarda altta iki küçük ikon daha göreceksiniz: biri <strong>belge yüklemek</strong> için (📄), diğeri <strong>görsel yüklemek</strong> için (🖼️). Dosyanızı seçince NOVA otomatik analiz eder.</p>
+          <span class="ipucu">📎 V3 ve V4'te fotoğraf yükleyip "Bu görselde ne var?" diyebilirsiniz.</span>
+        </div>
+      </div>
+
+      <div class="adim">
+        <div class="num">4</div>
+        <div>
+          <h3>NOVA Tarayıcı'yı Kullanın</h3>
+          <p>Menüden <strong>"NOVA Tarayıcı"</strong>'yı seçin. Arama kutusuna merak ettiğiniz konuyu yazın. Normal bir arama motorunun aksine NOVA size sadece link vermez; <strong>yapay zeka özeti, ilgili web siteleri, konuyla ilgili görseller ve bağlantılı arama önerileri</strong> sunar. Hepsi tek ekranda toplanmış hâlde.</p>
+          <span class="ipucu">🌐 Ödev araştırması veya haber takibi için çok pratik.</span>
+        </div>
+      </div>
+
+      <div class="adim">
+        <div class="num">5</div>
+        <div>
+          <h3>Öneri Gönderin veya Destek Olun</h3>
+          <p>Menüden <strong>"Öneriler"</strong> sekmesini açın. İstediğiniz özelliği veya fikri yazıp gönderin — geliştirici bunu görür ve platforma ekleyebilir. Ayrıca <strong>"Destek & Bağış"</strong> sayfasından platforma maddi katkı sağlayabilirsiniz. Bağışınız geliştirici tarafından onaylandıktan sonra adınız bağışçılar listesinde görünür.</p>
+          <span class="ipucu">❤️ Bağış tamamen isteğe bağlı, zorunlu değil.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- İNDİRİM -->
+<div class="bolum koyu" id="indirim">
+  <div class="ic">
+    <div class="indirim-kutu">
+      <h3>🎉 İndirim Var!</h3>
+      <p>NOVA-8'de iki ayrı indirim sistemi mevcut. <strong>28 Myıs 2026'ya kadar</strong> tüm ücretli modlarda otomatik olarak <strong>%25 indirim</strong> uygulanıyor. Bunun yanı sıra geliştiriciden özel olarak alacağınız bir <strong>indirim kodu</strong> girerek fiyatları daha da düşürebilirsiniz. İndirim kodu, "Mali İşler" sekmesindeki kutuya giriliyor.</p>
+      <div class="fiyat-satirlari">
+        <div class="fiyat-satiri">
+          <div class="mod">NOVA-V2</div>
+          <div class="eski">199 TL</div>
+          <div class="yeni">~149 TL</div>
+        </div>
+        <div class="fiyat-satiri">
+          <div class="mod">NOVA-V3</div>
+          <div class="eski">399 TL</div>
+          <div class="yeni">~299 TL</div>
+        </div>
+        <div class="fiyat-satiri">
+          <div class="mod">NOVA-V4</div>
+          <div class="eski">699 TL</div>
+          <div class="yeni">~524 TL</div>
+        </div>
+      </div>
+      <div class="indirim-not">
+        💡 İndirim kodunu <strong>geliştirici Oğuzhan Kul'dan</strong> alabilirsiniz. Kodu "Mali İşler" sekmesine girince ekstra indirim de uygulanıyor. İki indirim üst üste binebiliyor — yani fiyatlar çok daha düşebilir.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CİHAZ UYUMLULUĞU -->
+<div class="bolum gri" id="cihaz">
+  <div class="ic">
+    <div class="baslik">📱 Hangi Cihazda Açılır?</div>
+    <p class="alt">NOVA-8 tarayıcı üzerinden çalışır. Telefon, tablet veya bilgisayar — hangisinin tarayıcısını açarsanız kullanabilirsiniz.</p>
+    <div class="cihaz-grid">
+
+      <div class="cihaz-k">
+        <span class="big">📱</span>
+        <h3>Telefon</h3>
+        <p>Android ya da iPhone fark etmez. Tarayıcınızı açıp bağlantıya gidin. Arayüz otomatik olarak küçük ekrana uyum sağlar. Tuş takımı, gönder butonu, menü — hepsi rahatça kullanılabilir boyutta.</p>
+        <div class="nasil">
+          👉 Telefonunuzun tarayıcısını açın<br/>
+          👉 Bağlantıya girin<br/>
+          👉 Mod seçin ve yazın
+        </div>
+      </div>
+
+      <div class="cihaz-k">
+        <span class="big">📟</span>
+        <h3>Tablet</h3>
+        <p>iPad veya Android tablet ile mükemmel çalışır. Geniş ekran sayesinde sol menü ve sohbet ekranı aynı anda görünür. Özellikle NOVA Tarayıcı tablet ekranında çok daha kullanışlı bir görünüm sunar.</p>
+        <div class="nasil">
+          👉 Tablette tarayıcıyı açın<br/>
+          👉 Bağlantıya girin<br/>
+          👉 Yatay modda daha geniş görünür
+        </div>
+      </div>
+
+      <div class="cihaz-k">
+        <span class="big">💻</span>
+        <h3>Bilgisayar</h3>
+        <p>Windows, Mac veya Linux. Chrome, Firefox, Edge — herhangi bir tarayıcıda sorunsuz açılır. Geniş ekranda tüm arayüzü tam olarak görürsünüz. Uzun metinler veya belge analizi için bilgisayar daha konforludur.</p>
+        <div class="nasil">
+          👉 Tarayıcıyı açın<br/>
+          👉 Bağlantıyı adres çubuğuna yapıştırın<br/>
+          👉 Tam ekran deneyim
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SON CTA -->
+<div class="bolum beyaz" style="text-align:center;">
+  <div class="ic">
+    <div style="font-size:2.5rem;margin-bottom:16px;">🧠</div>
+    <div class="baslik">Hâlâ bekliyor musunuz?</div>
+    <p style="color:#666;max-width:480px;margin:10px auto 28px;line-height:1.7;font-size:.97rem;">NOVA-V1 ücretsiz ve hemen kullanılabilir. Beğenirseniz ücretli modları düşünürsünüz. Hiçbir şey doldurmanıza gerek yok — sadece tıklayın.</p>
+    <a href="https://claude.ai/public/artifacts/8a127794-21ff-4319-b807-319c05254432" target="_blank" class="hero-btn" style="font-size:1.05rem;padding:15px 42px;">🚀 NOVA-8'i Aç</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">🧠 NOVA-8</div>
+  <p>Oğuzhan Kul tarafından geliştirilmiştir &nbsp;·&nbsp; 23 Ocak 2026</p>
+  <p style="margin-top:10px;"><a href="https://claude.ai/public/artifacts/8a127794-21ff-4319-b807-319c05254432" target="_blank">Platforma Git →</a></p>
+  <p style="margin-top:14px;font-size:.78rem;color:#333;">Bu sayfa NOVA-8'i tanıtmak amacıyla hazırlanmıştır.</p>
+</footer>
+
+</body>
+</html>
